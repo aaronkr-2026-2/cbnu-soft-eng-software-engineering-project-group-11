@@ -54,12 +54,23 @@ export default function RollDetail() {
   }
   const { id, saved } = useLocalSearchParams<{ id: string; saved?: string }>();
   const roll = useRoll(id);
-  const film = useFilmStore((state) => roll ? resolveRollFilm(state.films, roll) : undefined);
+  const films = useFilmStore((state) => state.films);
+  // Resolve outside the selector: an override yields a fresh object, which zustand v5 treats as a store change on every render.
+  const film = useMemo(() => roll ? resolveRollFilm(films, roll) : undefined, [films, roll]);
   const reorderPhotos = useRollStore((state) => state.reorderPhotos);
   const updatePhoto = useRollStore((state) => state.updatePhoto);
   const deleteRoll = useRollStore((state) => state.deleteRoll);
   const [contactSheetRoll, setContactSheetRoll] = useState<Roll | null>(null);
   const [locationVisible, setLocationVisible] = useState(false);
+  const [locationSavedAt, setLocationSavedAt] = useState<number | null>(null);
+  /** Saves straight from the picker, like Lab and Notes; undefined removes the location. */
+  function saveLocation(location: Roll['location']) {
+    const current = useRollStore.getState().rolls.find(item => item.id === id);
+    if (!current) return;
+    if (!attemptSave(() => useRollStore.getState().updateRoll(id, { ...current, location }))) { Alert.alert(t('location'), t('rollSaveError')); return; }
+    setLocationVisible(false);
+    setLocationSavedAt(Date.now());
+  }
   const [quickEditor, setQuickEditor] = useState<'notes' | 'lab' | null>(null);
   const [viewport, setViewport] = useState({ top: 0, height: Dimensions.get('window').height });
   const [contentY, setContentY] = useState(0);
@@ -184,7 +195,7 @@ export default function RollDetail() {
           status={roll.filmExpiry ? filmExpiryStatus(roll.filmExpiry) : undefined} />
       </View>
       <InfoCard rows={[
-        isValidLocation(roll.location) ? { icon: 'mappin.and.ellipse', label: t('location'), text: locationLabel(roll.location), onPress: selection.selectionMode ? undefined : () => setLocationVisible(true) } : null,
+        { icon: 'mappin.and.ellipse', label: t('location'), text: isValidLocation(roll.location) ? locationLabel(roll.location) : t('addLocation'), muted: !isValidLocation(roll.location), onPress: selection.selectionMode ? undefined : () => setLocationVisible(true) },
         { icon: 'testtube.2', label: t('lab'), text: roll.lab || t('lab'), onPress: selection.selectionMode ? undefined : () => setQuickEditor('lab') },
         { icon: 'text.quote', label: t('notes'), text: roll.notes || t('notes'), onPress: selection.selectionMode ? undefined : () => setQuickEditor('notes') },
       ]} />
@@ -218,7 +229,10 @@ export default function RollDetail() {
     {addedCount !== null ? <Toast message={t(addedCount === 1 ? 'photoAddedToRoll' : 'photosAddedToRoll', { count: addedCount })} /> : null}
     {filmInfoVisible && film ? <FilmInfoSheet film={film} onClose={() => setFilmInfoVisible(false)} /> : null}
     {contactSheetRoll ? <ContactSheetPreview roll={contactSheetRoll} onClose={() => setContactSheetRoll(null)} /> : null}
-    {locationVisible && isValidLocation(roll?.location) ? <LocationPicker mode="view" location={roll.location} onClose={() => setLocationVisible(false)} /> : null}
+    {locationVisible && roll ? <LocationPicker mode="select" location={isValidLocation(roll.location) ? roll.location : undefined}
+      onClose={() => setLocationVisible(false)} onConfirm={location => saveLocation(location)}
+      onRemove={isValidLocation(roll.location) ? () => saveLocation(undefined) : undefined} /> : null}
+    {locationSavedAt ? <Toast key={locationSavedAt} message={t('changesSaved')} /> : null}
     {quickEditor && roll ? <RollTextEditor key={quickEditor} title={t(quickEditor)} value={roll[quickEditor] ?? ''} multiline={quickEditor === 'notes'} onClose={() => setQuickEditor(null)} onSave={value => {
       const current = useRollStore.getState().rolls.find(item => item.id === id);
       if (!current) return false;

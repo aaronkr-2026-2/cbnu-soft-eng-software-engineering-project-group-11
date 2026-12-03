@@ -20,7 +20,7 @@ export function filterRolls(
       film: [browseFilmName(roll, context)],
       camera: [browseCameraName(roll, context)],
       date: [roll.date, isRollMonth(roll.date) ? formatRollMonth(roll.date, context.language, 'long') : ''],
-      location: [browseLocation(roll, context.language).title, roll.location?.name ?? '', roll.location?.address ?? ''],
+      location: [browseLocation(roll, context.language).title, roll.location?.name ?? '', roll.location?.address ?? '', roll.location?.country ?? ''],
     };
     // One matching rule for all modes; All and Date retain archive-wide search.
     const searchableValues = mode === 'all' || mode === 'date'

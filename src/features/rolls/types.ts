@@ -1,5 +1,6 @@
 import type { PhotoReference } from '../photos/types';
 import type { FilmOverride } from '../../types/models';
+import type { AppLanguage } from '../../store/app-store';
 
 export type RollFormat = '35mm' | '120' | '110' | 'other';
 
@@ -8,6 +9,12 @@ export type RollLocation = {
   longitude: number;
   name?: string;
   address?: string;
+  city?: string;
+  /** Province or top-level city (e.g. Hà Nội), used to group places on the map and in Home's Location view. */
+  province?: string;
+  country?: string;
+  /** The app language city, province, country and address were looked up in; they are looked up again after a language change. */
+  language?: AppLanguage;
 };
 
 export type Roll = {

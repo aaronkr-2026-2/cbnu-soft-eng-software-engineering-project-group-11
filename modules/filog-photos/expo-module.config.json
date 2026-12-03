@@ -1,1 +1,1 @@
-{"platforms": ["apple"], "apple": {"modules": ["FiLogPhotosModule", "FiLogCloudModule", "FiLogTipsModule"]}}
+{"platforms": ["apple"], "apple": {"modules": ["FiLogPhotosModule", "FiLogCloudModule", "FiLogTipsModule", "FiLogPlacesModule"]}}

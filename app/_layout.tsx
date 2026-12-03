@@ -13,6 +13,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { rootLayoutStyles } from '../src/components/ui/styles/root-layout.styles';
 import { useColorMode, useTheme } from '../src/constants/theme';
 import { useAppStore } from '../src/store/app-store';
+import { useLocationRegionBackfill } from '../src/features/location/hooks/useLocationRegionBackfill';
 // Anchor direct links to Home while allowing the requested screen to open.
 export const unstable_settings = { initialRouteName: 'index' };
 
@@ -24,6 +25,7 @@ export default function RootLayout() {
   const filmArchive = useFilmStore(state => state.archive);
   const cameraArchive = useCameraStore(state => state.archive);
   const catalogArchive = filmArchive.status === 'recovery' ? filmArchive : cameraArchive.status === 'recovery' ? cameraArchive : undefined;
+  useLocationRegionBackfill(ready && archive.status === 'ready' && !catalogArchive);
   const colors = useTheme();
   const appearance = useAppStore((state) => state.appearance);
   // Native alerts, sheets and pickers follow the same choice; 'unspecified' hands control back to iOS.

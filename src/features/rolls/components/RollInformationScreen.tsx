@@ -6,7 +6,7 @@ import { FilmForm } from '../../films/components/FilmForm';
 import { LocationPicker } from '../../location/components/LocationPicker';
 import { locationLabel } from '../../location/services/locationService';
 import { Alert, Pressable, ScrollView, Text, View } from 'react-native';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Redirect, useRouter } from 'expo-router';
 import { Screen } from '../../../components/ui/Screen';
 import { BackButton } from '../../../components/ui/BackButton';
@@ -34,7 +34,9 @@ export function RollInformationScreen({ editingId }: { editingId?: string }) {
   const reset = draftState.reset;
   const original = useRollStore((state) => state.rolls.find((roll) => roll.id === editingId));
   const updateRoll = useRollStore((state) => state.updateRoll);
-  const film = useFilmStore((state) => resolveRollFilm(state.films, draft));
+  const films = useFilmStore((state) => state.films);
+  // Resolve outside the selector: a custom/edited film override yields a fresh object, which loops renders in zustand v5.
+  const film = useMemo(() => resolveRollFilm(films, draft), [films, draft]);
   const camera = useCameraStore((state) => state.cameras.find((item) => item.id === draft.cameraId) ?? (editingId ? undefined : state.cameras[0]));
   const createRoll = useRollStore((state) => state.createRoll);
   const [editor, setEditor] = useState<'film' | 'frameCount' | 'format' | 'date' | 'filmExpiry' | 'lab' | 'location' | 'notes' | null>(null);

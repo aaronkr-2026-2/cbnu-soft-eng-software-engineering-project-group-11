@@ -6,7 +6,7 @@ export function isRollDraftDirty(draft: NewRollDraft, roll: Roll): boolean {
     JSON.stringify(draft.filmOverride ?? null) !== JSON.stringify(roll.filmOverride ?? null) ||
     draft.date !== roll.date || draft.filmExpiry !== roll.filmExpiry || draft.frameCount !== roll.frameCount || draft.lab.trim() !== (roll.lab ?? '') ||
     draft.notes.trim() !== (roll.notes ?? '') ||
-    ['latitude', 'longitude', 'name', 'address'].some(key =>
+    ['latitude', 'longitude', 'name', 'address', 'city', 'province', 'country', 'language'].some(key =>
       draft.location?.[key as keyof NonNullable<NewRollDraft['location']>] !== roll.location?.[key as keyof NonNullable<Roll['location']>]);
 }
 export function isValidRollDraft(draft: NewRollDraft): boolean {

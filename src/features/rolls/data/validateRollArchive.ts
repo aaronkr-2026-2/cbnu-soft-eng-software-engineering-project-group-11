@@ -6,7 +6,7 @@ const optionalText = (v: Record<string, unknown>, keys: string[]) => keys.every(
 const formats = ['35mm', '120', '110', 'other'];
 function location(v: unknown) {
   return v === undefined || object(v) && typeof v.latitude === 'number' && Number.isFinite(v.latitude) && Math.abs(v.latitude) <= 90 &&
-    typeof v.longitude === 'number' && Number.isFinite(v.longitude) && Math.abs(v.longitude) <= 180 && optionalText(v, ['name','address']);
+    typeof v.longitude === 'number' && Number.isFinite(v.longitude) && Math.abs(v.longitude) <= 180 && optionalText(v, ['name','address','city','province','country','language']);
 }
 function day(v: unknown) {
   if (!text(v) || !/^\d{4}-\d{2}-\d{2}$/.test(v)) return false;

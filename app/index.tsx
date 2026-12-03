@@ -16,6 +16,7 @@ import { useRolls } from '../src/features/rolls/hooks/useRolls';
 import type { Roll, RollBrowseMode } from '../src/features/rolls/types';
 import type { TranslationKey } from '../src/i18n/translations';
 import { HomeTour, type TourTarget } from '../src/features/home/components/HomeTour';
+import { MapEntryCard } from '../src/features/map/components/MapEntryCard';
 import { homeTourSteps, useAppStore } from '../src/store/app-store';
 
 type GalleryRow = { key: string } & (
@@ -136,6 +137,7 @@ export default function Home() {
         contentContainerStyle={styles.scrollContent}
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
+        ListHeaderComponent={browseMode === 'location' && !searchQuery.trim() ? <MapEntryCard /> : null}
         renderItem={({ item }) => item.kind === 'header' ? <View style={styles.sectionHeader}>
           <Text accessibilityRole="header" style={styles.sectionTitle}>{item.title}</Text>
           <Text style={styles.rollCount}>{t(item.count === 1 ? 'rollCountOne' : 'rollCountOther', { count: item.count })}</Text>

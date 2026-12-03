@@ -7,6 +7,7 @@ import { referenceIdentifier } from '../../photos/utils/referenceIdentifier';
 import type { ArchiveLoad } from '../data/RollRepository';
 import { ArchiveRecoveryError, RollRepository } from '../data/RollRepository';
 import type { Roll, RollFormat, RollLocation } from '../types';
+import { applyRegion, type LocationRegionFill } from '../../location/utils/applyRegion';
 import type { FilmOverride } from '../../../types/models';
 
 export type CreateRollInput = {
@@ -42,6 +43,8 @@ function normalizeRollInput(input: CreateRollInput): CreateRollInput {
   };
 }
 
+export type { LocationRegionFill } from '../../location/utils/applyRegion';
+
 type RollState = {
   archive: ArchiveLoad;
   applyCloudRolls: (rolls: Roll[], expected: Roll[]) => void;
@@ -51,6 +54,8 @@ type RollState = {
   removePhotos: (rollId: string, ids: ReadonlySet<string>) => number;
   deleteRoll: (rollId: string) => boolean;
   updateRoll: (rollId: string, input: CreateRollInput) => void;
+  /** Applies looked-up place names to saved locations still at that coordinate (see applyRegion). */
+  fillLocationRegions: (fills: readonly LocationRegionFill[]) => void;
   reorderPhotos: (rollId: string, ids: string[]) => void;
   updatePhoto: (rollId: string, photoId: string, patch: PhotoDetailsPatch) => void;
   addPhotosToRoll: (rollId: string, photos: PhotoReference[]) => number;
@@ -144,6 +149,18 @@ export const useRollStore = create<RollState>((set, get) => {
           location: input.location ? { ...input.location } : undefined,
         } : roll),
       }));
+    },
+    fillLocationRegions: (fills) => {
+      const byRoll = new Map(fills.map(fill => [fill.rollId, fill]));
+      const patched = (roll: Roll) => {
+        const fill = byRoll.get(roll.id);
+        const location = roll.location;
+        if (!fill || !location || location.latitude !== fill.latitude || location.longitude !== fill.longitude) return roll;
+        const next = applyRegion(location, fill);
+        return next === location ? roll : { ...roll, location: next };
+      };
+      if (!get().rolls.some(roll => patched(roll) !== roll)) return;
+      save(state => ({ rolls: state.rolls.map(patched) }));
     },
     updatePhoto: (rollId, photoId, patch) => save((state) => ({
       rolls: state.rolls.map((roll) => roll.id !== rollId ? roll : {

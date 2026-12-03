@@ -2,6 +2,7 @@ import { FilmImage } from '../../films/components/FilmImage';
 import { resolveRollFilm } from '../../films/utils/resolveRollFilm';
 import { useTranslation } from '../../../i18n/useTranslation';
 import { Text, View } from 'react-native';
+import { useMemo } from 'react';
 
 import { Card } from '../../../components/ui/Card';
 import { useThemedStyles } from '../../../constants/theme';
@@ -20,7 +21,9 @@ type RollCardProps = {
 export function RollCard({ onPress, roll }: RollCardProps) {
   const { t, language } = useTranslation();
   const styles = useThemedStyles(createRollCardStyles);
-  const film = useFilmStore((state) => resolveRollFilm(state.films, roll));
+  const films = useFilmStore((state) => state.films);
+  // Resolve outside the selector: an override yields a fresh object, which zustand v5 treats as a store change on every render.
+  const film = useMemo(() => resolveRollFilm(films, roll), [films, roll]);
   const format = roll.format === 'other' ? t('other') : roll.format;
   const when = [formatRollMonth(roll.date, language), isValidLocation(roll.location) ? locationLabel(roll.location) : null]
     .filter(Boolean)

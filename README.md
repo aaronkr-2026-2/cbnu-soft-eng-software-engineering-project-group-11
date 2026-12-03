@@ -19,7 +19,7 @@ FiLog keeps the story behind every roll — film stock, camera, place and date �
   <img src="docs/images/app-store/08-film-library.png" width="200" alt="Film stock library">
 </p>
 
-**On the App Store: version 1.0.0.** Next: **1.0.3 (build 12)** — see [What's new](#whats-new-in-103-build-12).
+**On the App Store: version 1.0.0.** Next: **1.1.0 (build 13)** — see [What's new](#whats-new-in-110-build-13).
 
 ## Features
 
@@ -37,7 +37,8 @@ FiLog keeps the story behind every roll — film stock, camera, place and date �
 
 **Find any frame**
 - Search everything, or group rolls by date, film, camera or location
-- Pin where each roll was shot on a map
+- A **places map**: every place you've shot, sized by roll count, filtered by country (when you've shot abroad) or by province; wards and districts group under their city (Hoàn Kiếm → Hà Nội)
+- Place search with as-you-type suggestions and full addresses; place names follow the app's language
 
 **Relive and share**
 - Statistics: your most-shot films, cameras and places, and activity over time
@@ -49,6 +50,14 @@ FiLog keeps the story behind every roll — film stock, camera, place and date �
 **Built for everyone**
 - English, Tiếng Việt and 한국어 · Light, Dark or **System** appearance with a warm, high-contrast palette (WCAG AA) · VoiceOver labels
 - Free, with no ads or subscriptions. An optional **Buy me a coffee** tip ($2.99) is ready but switched off until the Paid Apps Agreement is active; it unlocks nothing.
+
+## What's new in 1.1.0 (build 13)
+
+- **Places map**: every place you've shot on a map, with roll counts. Pins sit on the exact spot, and the ranking list and filter tabs group places by province, or by country once you've shot abroad.
+- **Better place search**: Apple Maps suggestions as you type, each with its full address.
+- **Edit a roll's location** from Roll Detail: add, change or remove it.
+- **Place names follow the app language** (하노이 → Hà Nội after switching to Tiếng Việt); older locations get their province and country filled in automatically.
+- Fixed a crash when editing a custom film.
 
 ## What's new in 1.0.3 (build 12)
 
