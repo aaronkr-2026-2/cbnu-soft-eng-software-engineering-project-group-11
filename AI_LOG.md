@@ -474,3 +474,17 @@ The README is written in English like the rest of the repository, and the public
 
 **Verification / remaining work:**  
 External testing was approved and the public TestFlight link (https://testflight.apple.com/join/nVkaZtC4) was added to the README.
+
+## FiLog Tests, CI and AI Working Rules — 2026-12-09
+
+**What the AI did:**
+- Ran the full test suite (`npm test`: 280 tests, 0 failing), `npm run lint` and `npm run typecheck` (both clean).
+- Drafted `.github/workflows/ci.yml` so GitHub Actions runs lint, type check and tests on every push and pull request.
+- Drafted `CLAUDE.md` (rules an AI assistant must follow in this repo), `docs/AI_WORKFLOW.md` (how AI output is controlled) and `docs/CODE_MAP.md` (where each part of the code lives and how it works).
+
+**What I changed or rejected, and why:**
+- I set the rules myself: plan first, one task per change, tests for new logic, no commit or push without me.
+- The AI first described rolls as stored in SQL tables. I checked the code: rolls are saved as validated JSON in the SQLite key-value store, and `src/database/database.ts` is unused, so the docs and slides now say that.
+
+**How it was verified:**
+- Re-ran `npm test`, lint and type check after the changes; read `CODE_MAP.md` against the source files.
