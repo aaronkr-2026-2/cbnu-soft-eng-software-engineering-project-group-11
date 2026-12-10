@@ -593,3 +593,16 @@ _Reconstructed on 2026-12-10 from commit `5c6c358`._
 
 **How it was verified:**
 - `npm test` 286/286 pass on `main` (287 with the uncommitted iPad test `layout.test.cjs`), `npm run lint` (now including `tests/`) and `npm run typecheck` clean.
+
+## FiLog Commit, Push and Branch Protection — 2026-12-10
+
+**What the AI did:**
+- On my request, committed the docs, CI and test work as four Conventional Commits on `main` (`c0fc1f7`, `f89d645`, `7e4fd69`, `56cc6ea`), leaving my unfinished iPad/UI work out, and pushed. CI passed all steps, including the new build step.
+- Created the repository ruleset "main: require CI": the CI check `check` must pass on `main`, and repository admins may bypass it.
+
+**What I changed or rejected, and why:**
+- I chose admin bypass instead of forcing every change through a pull request, because I work alone and push directly to `main`.
+- The AI had first told me to commit `src/constants/layout.ts` and its test separately; they belong to the iPad work, so they stay uncommitted until I decide on iPad support.
+
+**How it was verified:**
+- Before pushing, every CI step ran on the final commit in a clean worktree (lint, type check, 286/286 tests, build, 168 links). GitHub Actions run 48473313118 succeeded. The rules API lists the new ruleset on `main` next to the class rules.
