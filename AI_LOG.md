@@ -475,6 +475,74 @@ The README is written in English like the rest of the repository, and the public
 **Verification / remaining work:**  
 External testing was approved and the public TestFlight link (https://testflight.apple.com/join/nVkaZtC4) was added to the README.
 
+## FiLog iCloud Restore Fixes and Film Covers (builds 5–7) — 2026-11-04
+
+_Reconstructed on 2026-12-10 from commits `9985b30`, `5e64c19`, `aee9b27`, `480b39e`, `c98e678` (all co-authored by Claude Code)._
+
+**What the AI did:**
+- Fixed restore stalling on "Some frames have not reached iCloud yet": frames now upload before their roll, and restore applies what it has and attaches late frames on a later sync.
+- Handled CloudKit's `userDeletedZone` (after the user deletes FiLog's data in iOS Settings) like a missing zone, so sync can start again.
+- Moved the iCloud restore notice so it shows only on Home instead of covering Settings.
+- Replaced all 269 film covers with neutral generated cards (name, ISO, process, no packaging art), with a guard test.
+
+**What I changed or rejected, and why:**
+- I rejected the neutral covers and had them reverted in a separate commit (`aee9b27`), keeping build 5 for the iCloud fix. _(reason to add)_
+
+**How it was verified:**
+- Build 5 matches the build uploaded to App Store Connect (commit `aee9b27`); builds 6 and 7 bumped the build number for the two cloud fixes. _(add how restore was tested)_
+
+## FiLog 1.0.1: Tips, Frame Card and Own Cameras — 2026-11-11
+
+_Reconstructed on 2026-12-10 from commits `1852a3d`, `d833f5c`._
+
+**What the AI did:**
+- Added a "Buy me a coffee" tip (StoreKit 2 consumable, $2.99), the Frame card contact sheet style, a photo-size option (6/5/4 per row) and a per-roll background photo.
+- Removed the preset cameras so users add their own; added an "Open ChatGPT" button next to the cover prompts.
+
+**What I changed or rejected, and why:**
+- After the rejection below, I shipped build 10 with tips switched off rather than waiting for the Paid Apps Agreement.
+
+**Something that went wrong:**
+- Build 9 was rejected under guideline 2.1(b): the tip page showed an error because the App Store returns no products until the Paid Apps Agreement is active. The tip feature was built and submitted before that dependency was ready.
+
+**How it was verified:**
+- Apple's review of build 9 found the problem; build 10 (tips off) was submitted.
+
+## FiLog 1.0.2 and 1.0.3: Export Sizes for Social Media — 2026-11-16 to 2026-11-18
+
+_Reconstructed on 2026-12-10 from commits `ee040b4`, `762eea7`._
+
+**What the AI did:**
+- Added contact sheet export sizes: 9:16 story, 4:5 post, 1:1, 3:2 and 16:9. The sheet is centred on the larger canvas, never cropped or scaled.
+- Prepared 1.0.3 as a resubmission of the same app.
+
+**What I changed or rejected, and why:**
+- _(to add)_
+
+**Something that went wrong:**
+- 1.0.2 build 11 was rejected under 2.1(b) again: the tip products were attached to the submission in App Store Connect while tips were switched off in the app. 1.0.3 shipped with no products attached. Since then the review checklist in `docs/APP_STORE_LISTING.md` says "attach no in-app purchases".
+
+**How it was verified:**
+- Apple accepted the 1.0.3 resubmission. _(confirm)_
+
+## FiLog 1.1.0: Places Map and Localized Place Names — 2026-12-03
+
+_Reconstructed on 2026-12-10 from commit `5c6c358`._
+
+**What the AI did:**
+- Places map: every place shot, pins on the exact spot, ranking and filter tabs by province, or by country once shot abroad; wards and districts group under their province (Hoàn Kiếm → Hà Nội).
+- Place search with Apple Maps suggestions as you type, through a new native module `FiLogPlaces` (MapKit).
+- Add, change or remove a roll's location from Roll Detail; place names follow the app language and are looked up again after a language change.
+
+**What I changed or rejected, and why:**
+- _(to add)_
+
+**Something that went wrong:**
+- Editing a custom film crashed: a Zustand selector returned a new object on every render. Fixed in this release; the rule is now in `docs/guides/STYLE_GUIDE.md`.
+
+**How it was verified:**
+- New unit tests for place grouping and region fill (`map/utils/__tests__/rollPlaces.test.cjs`, `location/utils/__tests__/applyRegion.test.cjs`); build 13 uploaded to App Store Connect.
+
 ## FiLog Tests, CI and AI Working Rules — 2026-12-09
 
 **What the AI did:**
@@ -488,3 +556,40 @@ External testing was approved and the public TestFlight link (https://testflight
 
 **How it was verified:**
 - Re-ran `npm test`, lint and type check after the changes; read `CODE_MAP.md` against the source files.
+
+## FiLog Docs + CI Checklist and Final Repo Layout — 2026-12-10
+
+**What the AI did:**
+- Checked the repo against the Week 10 "Docs + CI" checklist and the final repo checklist.
+- Moved existing files with `git mv` (history kept): `SPRINT_01.md` → `docs/process/`, `personas.md` → `docs/product/PERSONAS.md`, four audit reports → `docs/audits/`; fixed the links they broke.
+- Drafted the missing documents from the code, git history and earlier logs: `docs/README.md` (index), `docs/HANDOFF.md`, `product/VISION.md`, `product/USER_STORIES.md`, `architecture/ARCHITECTURE.md` (diagram and critique), `DEPLOYMENT.md`, `MICROSERVICES.md`, three ADRs, `api/API.md` (native bridge, CloudKit records, storage keys, URL scheme), `guides/RUN.md`, `TESTING.md`, `STYLE_GUIDE.md`, `audits/SECURITY.md`, `tests/README.md`, `.github/pull_request_template.md`, `LICENSE` (first drafted as MIT).
+- CI: added `npm run build` (Metro iOS bundle, `expo export`) and a build step; the workflow now runs on every push and pull request in the order install → lint → type check → test → build. Added a CI badge, a 3-step "Run it", a docs index and Team, AI use and License sections to the README; pointed `CLAUDE.md` to the handoff and style guide.
+
+**What I changed or rejected, and why:**
+- _(to fill in after my review; the AI used defaults I must confirm: solo team, no separate Kanban board)_
+- I rejected the MIT license the AI proposed and chose **All rights reserved**: FiLog is a published App Store app, so the code may be viewed and graded but not reused.
+
+**Something the AI got wrong that I had to catch:**
+- While drafting, the AI wrote that Home search matches lab and notes, that UI colors are never hard-coded, and guessed per-file test counts. It checked each claim against the code and corrected them (search covers film, camera, month and place; fixed colors exist in 8 photo-overlay files; counts taken from the test runner).
+
+**How it was verified:**
+- `npm test` 280/280 pass, `npm run lint` and `npm run typecheck` clean, `npm run build` bundles.
+- Fresh-clone test of the committed code in an empty folder: `npm ci`, lint, type check, 279 tests (the uncommitted `layout.test.cjs` adds the 280th), `pod install`, unsigned Simulator build succeeded, app launched on a spare Simulator and showed Home.
+- Link check: 166 relative links and anchors in README, `CLAUDE.md` and the docs resolve; external links return 200 (the Figma link refuses automated requests).
+- `npm audit` run for the security audit; no dependency was changed.
+
+## FiLog Acceptance Tests and Missing Log Entries — 2026-12-10
+
+**What the AI did:**
+- Re-checked the final repo checklist. Two gaps were left: `AI_LOG.md` had no entries from 2026-10-29 to 2026-12-09, and `tests/` held only a pointer.
+- Added four entries above (builds 5–7, 1.0.1, 1.0.2/1.0.3, 1.1.0), reconstructed from the commit messages and marked as such; my own reasons are left as placeholders.
+- Wrote `tests/acceptance/sprint01.test.cjs`: 7 acceptance tests, one per Sprint 01 acceptance criterion plus recovery from damaged data, using the real roll store, repository and validator with in-memory storage. Added `tests` to `npm run lint`.
+
+**What I changed or rejected, and why:**
+- _(to fill in after my review)_
+
+**Something the AI got wrong that I had to catch:**
+- The first version of the tests used the picker's photo IDs and a lowercase film name, so 4 of 7 failed. The app was right: the store makes reference photo IDs unique per roll and capitalizes names. The tests now use the IDs the store returns, as the UI does.
+
+**How it was verified:**
+- `npm test` 286/286 pass on `main` (287 with the uncommitted iPad test `layout.test.cjs`), `npm run lint` (now including `tests/`) and `npm run typecheck` clean.

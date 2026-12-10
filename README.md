@@ -1,5 +1,7 @@
 # FiLog
 
+[![CI](https://github.com/aaronkr-2026-2/cbnu-soft-eng-software-engineering-project-group-11/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/aaronkr-2026-2/cbnu-soft-eng-software-engineering-project-group-11/actions/workflows/ci.yml)
+
 **A logbook for film photographers.**
 
 **[Download on the App Store](https://apps.apple.com/app/filog/id6827538749)** · iPhone, iOS 16.4 or later · Free
@@ -20,6 +22,28 @@ FiLog keeps the story behind every roll — film stock, camera, place and date �
 </p>
 
 **On the App Store: version 1.0.0.** Next: **1.1.0 (build 13)** — see [What's new](#whats-new-in-110-build-13).
+
+## Run it
+
+Needs a Mac with Xcode, Node.js 20+ and CocoaPods. FiLog has its own Swift module, so it does not run in Expo Go.
+
+```bash
+npm ci                                   # 1. install
+cd ios && pod install && cd ..           # 2. native dependencies
+npx expo start                           # 3. start Metro, then build and run on a Simulator (next block)
+```
+
+```bash
+xcodebuild -workspace ios/FiLog.xcworkspace -scheme FiLog -configuration Debug -sdk iphonesimulator \
+  -destination 'generic/platform=iOS Simulator' -derivedDataPath ios/build CODE_SIGNING_ALLOWED=NO build
+xcrun simctl boot "iPhone 17"; open -a Simulator
+xcrun simctl install booted ios/build/Build/Products/Debug-iphonesimulator/FiLog.app
+xcrun simctl launch booted com.manhduong2003.filog
+```
+
+No Apple account is needed for the Simulator. Running from Xcode, on a real iPhone, and troubleshooting: [docs/guides/RUN.md](docs/guides/RUN.md).
+
+**Test it:** `npm test` (286 tests), `npm run lint`, `npm run typecheck`, `npm run build`. See [docs/guides/TESTING.md](docs/guides/TESTING.md).
 
 ## Features
 
@@ -142,7 +166,8 @@ open ios/FiLog.xcworkspace   # build and run the FiLog scheme
 |---|---|
 | `npm test` | Unit and integration tests (Node test runner) |
 | `npm run typecheck` | TypeScript, no emit |
-| `npm run lint` | ESLint for `app/` and `src/` |
+| `npm run lint` | ESLint for `app/`, `src/` and `tests/` |
+| `npm run build` | Bundles the iOS JavaScript with Metro (also run in CI) |
 | `npm run check:ios-config` | Checks bundle ID, permissions, scheme and entitlements stay consistent |
 
 ### Tech stack
@@ -169,13 +194,34 @@ modules/filog-photos Native iOS module (Swift / Objective-C)
 docs/                Release, privacy, sync and QA notes
 ```
 
-### More documentation
+## Documentation
 
-- [App Store listing and review notes](docs/APP_STORE_LISTING.md)
-- [Cloud sync design](docs/CLOUD_SYNC_PLAN.md) and [QA](docs/CLOUD_SYNC_QA.md)
-- [Release readiness](docs/FILOG_RELEASE_READINESS.md)
-- [User personas and stories](personas.md)
-- [Figma design](https://www.figma.com/design/p87D59J5BkCPvYnHbt2P5s)
+Full index with descriptions: **[docs/README.md](docs/README.md)**. Start with [HANDOFF.md](docs/HANDOFF.md).
+
+- **Start here:** [HANDOFF](docs/HANDOFF.md) · [CODE_MAP](docs/CODE_MAP.md) · [AI_WORKFLOW](docs/AI_WORKFLOW.md) · [CLAUDE.md](CLAUDE.md) · [AI_LOG](AI_LOG.md)
+- **Product:** [VISION](docs/product/VISION.md) · [PERSONAS](docs/product/PERSONAS.md) · [USER_STORIES](docs/product/USER_STORIES.md) · [Figma design](https://www.figma.com/design/p87D59J5BkCPvYnHbt2P5s)
+- **Process:** [SPRINT_01](docs/process/SPRINT_01.md)
+- **Architecture:** [ARCHITECTURE](docs/architecture/ARCHITECTURE.md) · [DEPLOYMENT](docs/architecture/DEPLOYMENT.md) · [MICROSERVICES](docs/architecture/MICROSERVICES.md) · ADRs [0001](docs/architecture/adr/0001-local-first-storage-without-a-server.md), [0002](docs/architecture/adr/0002-link-photos-instead-of-copying.md), [0003](docs/architecture/adr/0003-maintain-native-ios-project.md) · [NATIVE_CONFIGURATION](docs/NATIVE_CONFIGURATION.md) · [CLOUD_SYNC_PLAN](docs/CLOUD_SYNC_PLAN.md)
+- **API:** [API](docs/api/API.md)
+- **Guides:** [RUN](docs/guides/RUN.md) · [TESTING](docs/guides/TESTING.md) · [STYLE_GUIDE](docs/guides/STYLE_GUIDE.md)
+- **Audits:** [SECURITY](docs/audits/SECURITY.md) · [RELEASE_READINESS](docs/audits/RELEASE_READINESS.md) · [APP_STORE_GAP_ANALYSIS](docs/audits/APP_STORE_GAP_ANALYSIS.md) · [PRE_RELEASE_AUDIT](docs/audits/PRE_RELEASE_AUDIT_2026-10-15.md) · [REFERENCE_HARDENING](docs/audits/REFERENCE_HARDENING_2026-10-15.md)
+- **Release:** [APP_STORE_LISTING](docs/APP_STORE_LISTING.md) · [FILOG_PUBLISH_PLAN](docs/FILOG_PUBLISH_PLAN.md) · [FILOG_RELEASE_READINESS](docs/FILOG_RELEASE_READINESS.md) · [PRIVACY_POLICY](docs/PRIVACY_POLICY.md) · [SUPPORT](docs/SUPPORT.md)
+- **QA:** [CLOUD_SYNC_QA](docs/CLOUD_SYNC_QA.md) · [SETTINGS_QA](docs/SETTINGS_QA.md) · [storage](docs/qa/storage-2026-10-22/README.md) · [startup crash](docs/qa/startup-crash-2026-10-24/README.md) · [photo performance](docs/qa/photo-performance/README.md) · [contact sheet](docs/qa/contact-sheet-appearance/README.md)
+- **Other:** [FILM_COVER_PROMPT](docs/FILM_COVER_PROMPT.md) · [CAMERA_COVER_PROMPT](docs/CAMERA_COVER_PROMPT.md) · [presentation slides (PDF)](docs/presentation/FiLog-Project-Report.pdf)
+
+## Team
+
+| Name | Role |
+| --- | --- |
+| duongbean | Sole developer (Group 11): product, design, code, tests, App Store release |
+
+## AI use
+
+An AI coding assistant (Claude Code; earlier ChatGPT and Codex) was used as a tool for drafting code, tests and documents. I plan and approve every change, run the tests and test on a real iPhone. The rules the AI must follow are in [CLAUDE.md](CLAUDE.md), how its output is controlled is in [docs/AI_WORKFLOW.md](docs/AI_WORKFLOW.md), and every AI-assisted session is logged in [AI_LOG.md](AI_LOG.md), including what I changed or rejected.
+
+## License
+
+**All rights reserved.** The code is published here so it can be viewed and graded, not reused: no one may copy, modify or distribute it without my written permission. See [LICENSE](LICENSE). Third-party packages keep their own licenses, and film package covers and brand names belong to their manufacturers.
 
 ## About
 

@@ -2,6 +2,13 @@
 
 I am the developer and owner of FiLog. An AI assistant may write code, but every change follows these rules.
 
+## Where to start
+- `docs/HANDOFF.md`: current state, open items, what to do next.
+- `docs/CODE_MAP.md`: where each part of the code lives.
+- `docs/guides/STYLE_GUIDE.md`: naming, TypeScript, state and styling rules. Follow it.
+- `docs/guides/RUN.md` and `docs/guides/TESTING.md`: how to run and test.
+- `docs/README.md`: index of every document.
+
 ## Before changing code
 - Read `docs/CODE_MAP.md` to find the files involved.
 - Read the files you will change and explain the plan in 3–5 lines before editing.

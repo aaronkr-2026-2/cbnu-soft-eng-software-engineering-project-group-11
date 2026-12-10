@@ -1,0 +1,23 @@
+Copyright (c) 2026 duongbean. All rights reserved.
+
+FiLog, including its source code, native modules, design, documentation, icon
+and screenshots, is proprietary.
+
+This repository is made available only so that it can be viewed and evaluated,
+for example for grading in the Software Engineering course at Chungbuk National
+University. Viewing the code does not grant any licence to it.
+
+No permission is granted to copy, modify, merge, publish, distribute,
+sublicense, sell or otherwise use this software or any part of it, in source or
+compiled form, without prior written permission from the copyright holder.
+
+Third-party software used by FiLog (the packages listed in package.json and
+their dependencies) remains under its own licence. Film package covers and
+brand names belong to their respective manufacturers.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES
+OR OTHER LIABILITY ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE.
+
+For permission requests, contact the copyright holder through the support page:
+https://duongbean.github.io/filog-legal/support.html
