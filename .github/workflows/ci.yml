@@ -1,0 +1,26 @@
+name: CI
+
+# Every push (any branch) and every pull request.
+on: [push, pull_request]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install
+        run: npm ci
+      - name: Lint (ESLint)
+        run: npm run lint
+      - name: Type check (TypeScript)
+        run: npm run typecheck
+      - name: Unit tests (node --test)
+        run: npm test
+      # Bundles the app's JavaScript for iOS with Metro. The native iOS build needs
+      # macOS, Xcode and signing, so it runs on the developer's Mac (docs/architecture/DEPLOYMENT.md).
+      - name: Build (iOS JavaScript bundle)
+        run: npm run build
