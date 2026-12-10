@@ -4,7 +4,7 @@ const expoConfig = require('eslint-config-expo/flat');
 module.exports = defineConfig([
   expoConfig,
   { ignores: ['.expo/**', 'dist/**', 'ios/**', 'ios-backup/**', 'android/**', 'assets/**', 'resources/**'] },
-  { files: ['**/__tests__/*.cjs'], languageOptions: { globals: { __dirname: 'readonly', Buffer: 'readonly', setImmediate: 'readonly' } } },
+  { files: ['**/__tests__/*.cjs', 'tests/**/*.cjs'], languageOptions: { globals: { __dirname: 'readonly', Buffer: 'readonly', setImmediate: 'readonly' } } },
   {
     files: ['src/features/photos/components/PhotoViewerModal.tsx', 'src/features/photos/components/ReorderablePhotoGrid.tsx', 'src/features/photos/hooks/usePhotoSelectionGesture.ts'],
     // Reanimated SharedValue.value mutations are the supported worklet API, not React state mutation.
