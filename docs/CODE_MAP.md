@@ -98,13 +98,14 @@ Roll detail → `ApplePhotosProvider.pickMultiplePhotos` → native `pick` in `F
 | Command | What it runs |
 | --- | --- |
 | `npm test` | All `__tests__/*.test.cjs` with Node's built-in test runner. Tests load the real `.ts` files, compiled on the fly. |
-| `npm run lint` | ESLint on `app/` and `src/` |
+| `npm run lint` | ESLint on `app/`, `src/` and `tests/` |
 | `npm run typecheck` | TypeScript, no output files |
+| `npm run build` | Bundles the iOS JavaScript with Metro (`expo export`) into `dist/` |
 | `npm run test:native-selection` | Swift test for photo order (macOS) |
 | `npm run test:native-cloud` | Objective-C test for the CloudKit setup (macOS) |
 | `npm run check:ios-config`, `npm run check:cloudkit-signing` | iOS settings and signing checks |
 
-GitHub Actions (`.github/workflows/ci.yml`) runs lint, type check and tests on every push and pull request.
+GitHub Actions (`.github/workflows/ci.yml`) runs lint, type check, tests and the JavaScript build on every push and pull request.
 
 ## 8. Changing something: where to start
 
