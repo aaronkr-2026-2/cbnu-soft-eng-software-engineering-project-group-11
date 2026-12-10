@@ -1,4 +1,4 @@
-> Historical snapshot from the Reference-only task, before the comprehensive audit. Current status, catalog fixes, tests and build results are in [RELEASE_READINESS.md](../RELEASE_READINESS.md).
+> Historical snapshot from the Reference-only task, before the comprehensive audit. Current status, catalog fixes, tests and build results are in [RELEASE_READINESS.md](RELEASE_READINESS.md).
 
 # FILMER — Reference-only hardening follow-up
 

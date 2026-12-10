@@ -16,7 +16,7 @@ Cloud-identifier recovery: at import (and on Relink) the native module asks `PHP
 
 Copy code remains for compatibility with existing records and tests. A previously saved Copy preference does not enable Copy import in the MVP. Copy paths still resolve relative to Documents; cleanup only deletes correctly owned files after successful persistence and protects shared paths.
 
-See root `RELEASE_READINESS.md` for validation/recovery rules, exact changed files, commands and the mandatory iPhone test matrix. This module requires a rebuilt native app; Expo Go and a Metro reload cannot provide it. No backend, destructive migration, Photos deletion or backup/restore feature is introduced.
+See `docs/audits/RELEASE_READINESS.md` for validation/recovery rules, exact changed files, commands and the mandatory iPhone test matrix. This module requires a rebuilt native app; Expo Go and a Metro reload cannot provide it. No backend, destructive migration, Photos deletion or backup/restore feature is introduced.
 
 ## Verification still required on iPhone
 

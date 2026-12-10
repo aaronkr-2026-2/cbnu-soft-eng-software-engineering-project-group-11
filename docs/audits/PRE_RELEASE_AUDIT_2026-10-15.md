@@ -1,8 +1,8 @@
-> Historical audit before SDK alignment, ESLint setup and native drag-selection work. Current results are in the root RELEASE_READINESS.md.
+> Historical audit before SDK alignment, ESLint setup and native drag-selection work. Current results are in [RELEASE_READINESS.md](RELEASE_READINESS.md).
 
 # FILMER pre-release audit — NOT READY
 
-Audit date: 2026-10-15, Asia/Seoul. This report covers the actual working tree, including the preceding Reference-only work and this audit's data-integrity fixes. The earlier focused report is preserved at [docs/REFERENCE_HARDENING_2026-10-15.md](docs/REFERENCE_HARDENING_2026-10-15.md); its test counts and catalog-durability findings are historical.
+Audit date: 2026-10-15, Asia/Seoul. This report covers the actual working tree, including the preceding Reference-only work and this audit's data-integrity fixes. The earlier focused report is preserved at [docs/REFERENCE_HARDENING_2026-10-15.md](REFERENCE_HARDENING_2026-10-15.md); its test counts and catalog-durability findings are historical.
 
 ## 1. Executive summary
 

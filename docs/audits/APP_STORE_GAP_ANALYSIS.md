@@ -6,7 +6,7 @@
 
 Settings now exposes only iCloud Sync / Sync Photos and Storage in the relevant groups. Earlier multi-page Settings proposals below are historical and superseded. Existing repositories, archives, covers and legacy files are preserved.
 
-Verification: **187 passing automated tests**, TypeScript, lint, native config, Metro export and diff checks pass; **Debug Simulator and Release generic-device unsigned builds succeed**. Online Expo Doctor remains **19/21** (maintained-native configuration warning plus four Expo patch updates). Simulator main Settings inspected; physical-iPhone, signed CloudKit, upgrade/reinstall and two-device conflict QA remain release blockers. Full architecture, limitations, exact changed files, Apple setup and QA: [Cloud Sync QA](docs/CLOUD_SYNC_QA.md).
+Verification: **187 passing automated tests**, TypeScript, lint, native config, Metro export and diff checks pass; **Debug Simulator and Release generic-device unsigned builds succeed**. Online Expo Doctor remains **19/21** (maintained-native configuration warning plus four Expo patch updates). Simulator main Settings inspected; physical-iPhone, signed CloudKit, upgrade/reinstall and two-device conflict QA remain release blockers. Full architecture, limitations, exact changed files, Apple setup and QA: [Cloud Sync QA](../CLOUD_SYNC_QA.md).
 
 ## Historical implementation reports
 
@@ -15,7 +15,7 @@ Verification: **187 passing automated tests**, TypeScript, lint, native config, 
 
 Storage now includes a measured-total summary, inline viewing-quality controls using the existing preference, explicit unconfigured CloudKit information, device-specific photo-link/recovery limitations, and local-only cover/legacy-Copy protection disclosures. No CloudKit engine, Copy import, Wi-Fi-only switch, schema migration or data reset was introduced. Cache errors report measured partial completion instead of implying rollback; retained user files are covered by regression tests. Reference checking now uses cached indexes for large libraries and shows an unresolved total.
 
-Validation: **161/161 Node tests**, TypeScript, lint, iOS config and unsigned Simulator Debug workspace build pass. Online Expo Doctor remains **19/21** (maintained-native config warning and four available Expo patch updates). Physical-device/iCloud QA remains required. Full details, touched files and manual steps: [Settings QA](docs/SETTINGS_QA.md). Earlier results below are historical. App Store status remains **NOT READY** until existing release gaps and device QA are resolved.
+Validation: **161/161 Node tests**, TypeScript, lint, iOS config and unsigned Simulator Debug workspace build pass. Online Expo Doctor remains **19/21** (maintained-native config warning and four available Expo patch updates). Physical-device/iCloud QA remains required. Full details, touched files and manual steps: [Settings QA](../SETTINGS_QA.md). Earlier results below are historical. App Store status remains **NOT READY** until existing release gaps and device QA are resolved.
 
 
 ## Update 2026-10-22 — Settings, storage and reference verification
@@ -24,7 +24,7 @@ Implemented main Settings plus Storage, Photo Quality, Photos Access, Sync Photo
 
 **CloudKit is not implemented.** Coming Later / Not configured are explanatory states, not functional sync. No cloud upload/delete, account check, guaranteed backup/restore, or encryption claim was added. Device transfer still depends on actual iOS backup/transfer and optional PhotoKit cloud-identifier recovery.
 
-Current verification: TypeScript, lint (no warnings), iOS config check, **156/156 Node tests**, unsigned Simulator Debug workspace build and iOS Metro export pass. Online Expo Doctor **19/21**: maintained-native config warning plus available patch updates for Expo, expo-location, expo-router and expo-sharing. Dependencies were not upgraded and prebuild was not run. Physical iPhone, real iCloud/backup recovery, small/large screen and Dynamic Type QA remain required. See [Settings QA](docs/SETTINGS_QA.md) for behavior, measurement scope, files, limitations and manual steps. Earlier results below are historical and do not supersede this update. Overall App Store readiness remains **NOT READY** pending device QA and existing release gaps.
+Current verification: TypeScript, lint (no warnings), iOS config check, **156/156 Node tests**, unsigned Simulator Debug workspace build and iOS Metro export pass. Online Expo Doctor **19/21**: maintained-native config warning plus available patch updates for Expo, expo-location, expo-router and expo-sharing. Dependencies were not upgraded and prebuild was not run. Physical iPhone, real iCloud/backup recovery, small/large screen and Dynamic Type QA remain required. See [Settings QA](../SETTINGS_QA.md) for behavior, measurement scope, files, limitations and manual steps. Earlier results below are historical and do not supersede this update. Overall App Store readiness remains **NOT READY** pending device QA and existing release gaps.
 
 
 Audit date: **2026-10-20 (Asia/Seoul)**. Overall status: **NOT READY**.

@@ -5,7 +5,8 @@
 **Sprint:** 01  
 **Sprint Duration:** October 8–14, 2026 (1 week)  
 **Sprint Owner:** Group 11  
-**Sprint Status:** Planning
+**Sprint Status:** Planning  
+**Board:** No separate Kanban board (solo project). The backlog and statuses are tracked in this file, with feedback in [GitHub Issues](https://github.com/aaronkr-2026-2/cbnu-soft-eng-software-engineering-project-group-11/issues).
 
 ---
 
