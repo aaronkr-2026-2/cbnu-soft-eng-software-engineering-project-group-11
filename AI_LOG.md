@@ -606,3 +606,9 @@ _Reconstructed on 2026-12-10 from commit `5c6c358`._
 
 **How it was verified:**
 - Before pushing, every CI step ran on the final commit in a clean worktree (lint, type check, 286/286 tests, build, 168 links). GitHub Actions run 48473313118 succeeded. The rules API lists the new ruleset on `main` next to the class rules.
+
+## Development setup documentation — 2026-12-21
+
+- **AI used:** ChatGPT (Codex) compared the README and run guide with the CI workflow and dependency lockfile.
+- **What changed and why:** The setup docs now recommend the CI Node.js major version, specify the supported minimum within that version, and use `npm ci` for a reproducible install. The README links to the existing native run guide.
+- **How it was verified:** Checked the Node.js range against the React Native and Metro entries in the lockfile, confirmed the install and bundle commands against CI, and ran `git diff --check`.

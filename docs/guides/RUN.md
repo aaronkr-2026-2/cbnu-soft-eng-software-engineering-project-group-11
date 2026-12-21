@@ -7,7 +7,7 @@ FiLog is an iOS app with its own Swift module, so it needs a Mac with Xcode. It 
 | Tool | Version used |
 | --- | --- |
 | macOS with Xcode | Xcode 27 (iOS 16.4+ Simulator or iPhone) |
-| Node.js | 20 or later (CI uses 22) |
+| Node.js | 22.x (22.13 or later, matching the CI major version) |
 | CocoaPods | `pod --version` works |
 
 ## Check the code (any OS, 1 minute)

@@ -152,13 +152,24 @@ FiLog collects no data. There is no account, no analytics and no developer serve
 
 ## Development
 
-**Requirements:** macOS with Xcode (current builds use Xcode 27), Node.js 20+, CocoaPods and an iOS 16.4+ simulator or device.
+Use Node.js 22.x (22.13 or later) and npm to match [CI](.github/workflows/ci.yml).
+Install the locked JavaScript dependencies from the repository root.
 
 ```bash
-npm install
+npm ci
+```
+
+To run the native app, use macOS with Xcode (current builds use Xcode 27),
+CocoaPods and an iOS 16.4+ simulator or device.
+
+```bash
 cd ios && pod install && cd ..
 open ios/FiLog.xcworkspace   # build and run the FiLog scheme
 ```
+
+See the [run guide](docs/guides/RUN.md) for Simulator and Xcode launch steps.
+The `npm run build` check bundles the iOS JavaScript with Metro. Building and
+launching the native app requires Xcode.
 
 `ios/` is maintained native source (custom AppDelegate, signing, entitlements and a local Expo module). Do **not** run `expo prebuild --clean`; see [docs/NATIVE_CONFIGURATION.md](docs/NATIVE_CONFIGURATION.md).
 
